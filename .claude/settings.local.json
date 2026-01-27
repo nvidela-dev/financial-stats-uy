@@ -9,7 +9,11 @@
       "Bash(git -C /Users/nvidela/Hangar/financial-stats-uy log --oneline -5)",
       "Bash(git -C /Users/nvidela/Hangar/financial-stats-uy diff -- .gitignore)",
       "Bash(git -C /Users/nvidela/Hangar/financial-stats-uy add -A)",
-      "Bash(git -C /Users/nvidela/Hangar/financial-stats-uy commit -m \"$\\(cat <<''EOF''\nInitialize Next.js project with TypeScript scaffolding\n\nSet up the project foundation: Next.js 16 with strict TypeScript, Tailwind CSS,\nZod and PapaParse dependencies. Includes basic layout shell with Spanish-language\nprivacy messaging \\(header, footer, landing page\\) and the folder structure for\nparser, stats, categories, components and types modules.\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n\\)\")"
+      "Bash(git -C /Users/nvidela/Hangar/financial-stats-uy commit -m \"$\\(cat <<''EOF''\nInitialize Next.js project with TypeScript scaffolding\n\nSet up the project foundation: Next.js 16 with strict TypeScript, Tailwind CSS,\nZod and PapaParse dependencies. Includes basic layout shell with Spanish-language\nprivacy messaging \\(header, footer, landing page\\) and the folder structure for\nparser, stats, categories, components and types modules.\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n\\)\")",
+      "Bash(git -C /Users/nvidela/Hangar/financial-stats-uy remote:*)",
+      "Bash(git -C /Users/nvidela/Hangar/financial-stats-uy push -u origin main)",
+      "Bash(git -C /Users/nvidela/Hangar/financial-stats-uy commit -m \"$\\(cat <<''EOF''\nImplement full financial stats app\n\n- Zod schemas and TypeScript types for transactions, statements, categories\n- Santander credit CSV parser \\(Latin-1 encoding, Latin number format, multi-section layout, installment detection\\)\n- Category system with JSON definitions and pattern-matching engine \\(15 categories from sample data\\)\n- File upload component with drag-and-drop and multi-file support\n- Single-month statistics engine \\(spending by category, top merchants, bank fees, installment breakdown\\)\n- Multi-month statistics engine \\(month-over-month totals, averages, highest/lowest months\\)\n- Dashboard UI with Recharts \\(category bar chart, month-over-month line chart, stacked category trends\\)\n- Month selector for switching between aggregate and individual month views\n- All processing runs client-side, no financial data leaves the browser\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n\\)\")",
+      "Bash(git -C /Users/nvidela/Hangar/financial-stats-uy push)"
     ]
   }
 }

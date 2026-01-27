@@ -1,0 +1,193 @@
+[
+  {
+    "id": "payments",
+    "name": "Pagos",
+    "patterns": ["Pago Supernet", "Compensacion Entre Monedas", "Compensacion Ente Moneda"]
+  },
+  {
+    "id": "bank-fees",
+    "name": "Cargos Bancarios",
+    "patterns": [
+      "Intereses Financieros",
+      "I.V.A.",
+      "Seguro Saldo Deudor",
+      "Cuota Anual",
+      "Multa Por Mora",
+      "Envio Estado De Cta"
+    ]
+  },
+  {
+    "id": "groceries",
+    "name": "Supermercado",
+    "patterns": [
+      "Disco N",
+      "Disco N  27",
+      "Tata",
+      "Tienda Inglesa",
+      "Devoto Express",
+      "Devoto",
+      "Supermercado Helvetico",
+      "Granja El Ombu",
+      "Minimerc",
+      "Zona Sul"
+    ]
+  },
+  {
+    "id": "food-delivery",
+    "name": "Delivery",
+    "patterns": [
+      "Pedidosya"
+    ]
+  },
+  {
+    "id": "restaurants",
+    "name": "Restaurantes y Bares",
+    "patterns": [
+      "Tranquera",
+      "Harrington",
+      "The End",
+      "Basilico Pane",
+      "Tostado",
+      "Rest Chez Pi",
+      "Sbarro",
+      "Mc Donald",
+      "Merpago Mcdonalds",
+      "Burger King",
+      "Subway",
+      "Wok In Box",
+      "Entre Pintas",
+      "Legacy",
+      "Gluteno",
+      "Confiteria",
+      "Panaderia",
+      "Indica Beer",
+      "Vera",
+      "Bendito",
+      "San Roque",
+      "Frog",
+      "Porto Scoseria",
+      "El Palacio Del Cafe",
+      "Culto Comparsita",
+      "Batista Bonomi",
+      "Merpago Ravena",
+      "Cpatu",
+      "Movil 2900 Cpatu",
+      "Movil 145"
+    ]
+  },
+  {
+    "id": "coffee",
+    "name": "Cafeterias",
+    "patterns": [
+      "Starbucks",
+      "Morgan Coffee",
+      "Cafeteria Sauco",
+      "El Cafecito",
+      "Cafeteria The Lab",
+      "Estudio Cafe",
+      "Cafe Britt"
+    ]
+  },
+  {
+    "id": "transport",
+    "name": "Transporte",
+    "patterns": [
+      "Uber",
+      "Dlo Uber",
+      "Remise Car"
+    ]
+  },
+  {
+    "id": "subscriptions",
+    "name": "Suscripciones",
+    "patterns": [
+      "Discord  Nitro",
+      "Google  Youtube",
+      "Apple Com Bill",
+      "Openai  Chatgpt",
+      "Github  Inc",
+      "Google  Playstack",
+      "Raidbots Premium"
+    ]
+  },
+  {
+    "id": "gaming",
+    "name": "Gaming",
+    "patterns": [
+      "Tilia Second Life",
+      "Riot ",
+      "Steamgames",
+      "Wl  Steam",
+      "Blizzard",
+      "Playstation Network",
+      "Mfcbill"
+    ]
+  },
+  {
+    "id": "health",
+    "name": "Salud y Farmacia",
+    "patterns": [
+      "Farmashop",
+      "Homeopatia Alemana",
+      "Nutrimarket"
+    ]
+  },
+  {
+    "id": "shopping",
+    "name": "Compras",
+    "patterns": [
+      "Las Zapas",
+      "Decathlon",
+      "Cellular Center",
+      "Colorshop",
+      "Palacio De La Musica",
+      "Macri Sport",
+      "Kinko",
+      "Nacho Sarube",
+      "Tienda Soy Santander",
+      "Coco Minimarket",
+      "Santiago Pere",
+      "Encomiendas Del Litora",
+      "Estacion 21"
+    ]
+  },
+  {
+    "id": "home",
+    "name": "Hogar",
+    "patterns": [
+      "Arredo",
+      "Sodimac",
+      "El Trebol",
+      "Divino"
+    ]
+  },
+  {
+    "id": "services",
+    "name": "Servicios",
+    "patterns": [
+      "Cot Web",
+      "Merpago Antel",
+      "Soc Fto De Nueva Helvecia",
+      "Turil"
+    ]
+  },
+  {
+    "id": "accommodation",
+    "name": "Alojamiento",
+    "patterns": [
+      "Airbnb"
+    ]
+  },
+  {
+    "id": "installment-purchases",
+    "name": "Compras en Cuotas",
+    "patterns": [
+      "Tiendamiauycred",
+      "Merpago Laofert",
+      "Merpago 2Produc",
+      "Merpago Compram",
+      "Merpago Mercado Cuota",
+      "Kilometro Cero"
+    ]
+  }
+]
