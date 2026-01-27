@@ -55,6 +55,33 @@ export function categorizeAll(
 }
 
 /**
+ * Categorizes a single transaction using both the static definitions
+ * and additional in-memory overrides. Overrides are checked first.
+ */
+export function categorizeWithOverrides(
+  transaction: Transaction,
+  overrides: Category[]
+): CategorizedTransaction {
+  const desc = transaction.description.toLowerCase();
+
+  // Check overrides first (user-defined in-memory categories)
+  for (const category of overrides) {
+    for (const pattern of category.patterns) {
+      if (desc.includes(pattern.toLowerCase())) {
+        return {
+          ...transaction,
+          categoryId: category.id,
+          categoryName: category.name,
+        };
+      }
+    }
+  }
+
+  // Fall back to static definitions
+  return categorize(transaction);
+}
+
+/**
  * Returns the flat list of all category definitions, plus the "uncategorized" fallback.
  */
 export function getAllCategories(): Category[] {
@@ -62,4 +89,11 @@ export function getAllCategories(): Category[] {
     ...categories,
     { id: "uncategorized", name: "Sin Categoría", patterns: [] },
   ];
+}
+
+/**
+ * Returns only the static category definitions (no uncategorized fallback).
+ */
+export function getStaticCategories(): Category[] {
+  return [...categories];
 }

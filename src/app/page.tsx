@@ -1,64 +1,18 @@
 "use client";
 
-import { useState, useCallback } from "react";
 import { FileUploader } from "@/components/FileUploader";
 import { Dashboard } from "@/components/Dashboard";
-import { parseSantanderCreditCSV } from "@/lib/parser/santander-credit";
-import { computeMonthStats } from "@/lib/stats/single-month";
-import type { MonthStats } from "@/types";
+import { useStatements } from "@/context/StatementsContext";
 
 export default function Home() {
-  const [monthlyStats, setMonthlyStats] = useState<MonthStats[]>([]);
-  const [isProcessing, setIsProcessing] = useState(false);
-  const [errors, setErrors] = useState<string[]>([]);
-  const [fileCount, setFileCount] = useState(0);
-
-  const handleFilesSelected = useCallback(async (files: File[]) => {
-    setIsProcessing(true);
-    setErrors([]);
-
-    const newStats: MonthStats[] = [];
-    const newErrors: string[] = [];
-
-    for (const file of files) {
-      try {
-        const parsed = await parseSantanderCreditCSV(file);
-        const stats = computeMonthStats(parsed);
-        newStats.push(stats);
-      } catch (err) {
-        const message = err instanceof Error ? err.message : "Error desconocido";
-        newErrors.push(`${file.name}: ${message}`);
-      }
-    }
-
-    // Merge with existing stats, replacing any month that has the same period
-    setMonthlyStats((prev) => {
-      const merged = [...prev];
-      for (const stat of newStats) {
-        const existingIndex = merged.findIndex(
-          (m) => m.periodStart === stat.periodStart && m.periodEnd === stat.periodEnd
-        );
-        if (existingIndex >= 0) {
-          merged[existingIndex] = stat;
-        } else {
-          merged.push(stat);
-        }
-      }
-      // Sort chronologically
-      merged.sort((a, b) => a.periodStart.localeCompare(b.periodStart));
-      return merged;
-    });
-
-    setFileCount((prev) => prev + newStats.length);
-    setErrors(newErrors);
-    setIsProcessing(false);
-  }, []);
-
-  const handleReset = useCallback(() => {
-    setMonthlyStats([]);
-    setErrors([]);
-    setFileCount(0);
-  }, []);
+  const {
+    monthlyStats,
+    fileCount,
+    isProcessing,
+    errors,
+    handleFilesSelected,
+    reset,
+  } = useStatements();
 
   const hasData = monthlyStats.length > 0;
 
@@ -82,10 +36,11 @@ export default function Home() {
         {hasData && (
           <div className="flex items-center justify-between">
             <p className="text-sm text-zinc-500 dark:text-zinc-400">
-              {fileCount} {fileCount === 1 ? "mes cargado" : "meses cargados"} — podes agregar mas archivos
+              {fileCount} {fileCount === 1 ? "mes cargado" : "meses cargados"}{" "}
+              — podes agregar mas archivos
             </p>
             <button
-              onClick={handleReset}
+              onClick={reset}
               className="text-sm text-zinc-500 underline hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200"
             >
               Limpiar todo
